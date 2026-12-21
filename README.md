@@ -48,41 +48,69 @@ Real screenshots from the Android app running on device/emulator — pseudo-3D e
 | <img src="screenshots/Screenshot%202026-12-21%20181743.png" width="260" alt="Guardian close behind — dodge!"><br><em>Guardian close behind — dodge!</em> | <img src="screenshots/Screenshot%202026-12-21%20181811.png" width="260" alt="Environments change every 500 m"><br><em>Environments change every 500 m</em> | <img src="screenshots/Screenshot%202026-12-21%20182044.png" width="260" alt="Power-ups and bonus meter"><br><em>Power-ups and bonus meter</em> |
 | <img src="screenshots/Screenshot%202026-12-21%20183310.png" width="260" alt="Shop, missions and achievements"><br><em>Shop, missions and achievements</em> | <img src="screenshots/Screenshot%202026-12-21%20183348.png" width="260" alt="Leaderboard and AI assistant"><br><em>Leaderboard and AI assistant</em> | <img src="screenshots/Screenshot%202026-12-21%20205745.png" width="260" alt="Create Character using AI"><br><em>Create Character using AI</em> |
 
-## Run it (Windows PC)
+## Run it
 
-Android only (no iOS/web/desktop targets).
+Android is the supported platform target for this project (no iOS, web, or
+desktop targets are configured).
 
-**One-time rename:** Muse is not allowed to write script files to the PC,
-so the Gradle wrapper arrived with `.txt` suffixes. Rename them once:
+### Prerequisites
 
-```bat
-cd /d E:\mobile-game\TempleEscapeLostRelic
-ren android\gradlew.bat.txt gradlew.bat
-ren android\gradle\wrapper\gradle-wrapper.jar.txt gradle-wrapper.jar
+- Flutter SDK
+- Android Studio or Android command-line tools
+- An Android phone with USB debugging enabled, or an Android emulator
+- Java/JDK compatible with the Flutter and Android Gradle versions
+
+Verify the development environment:
+
+```sh
+flutter doctor
 ```
 
-Then:
+From the project root, install dependencies and run the app:
 
-```bat
+```sh
 flutter pub get
 flutter analyze
 flutter run
 ```
 
-Build an APK:
+Build a debug APK:
 
-```bat
+```sh
 flutter build apk --debug
-:: output: build\app\outputs\flutter-apk\app-debug.apk
 ```
 
-> If `flutter` is not recognised in a new terminal, use the full path
-> `D:\flutter-sdk\flutter\bin\flutter.bat` in place of `flutter`, or add
-> `D:\flutter-sdk\flutter\bin` to your PATH.
+The generated APK is written to
+`build/app/outputs/flutter-apk/app-debug.apk`.
 
-Connect an Android phone with USB debugging enabled (or start an emulator
-from Android Studio) before `flutter run`. To check your setup:
-`flutter doctor`.
+If Flutter is not recognised by the terminal, add the Flutter SDK's
+`bin` directory to your system `PATH`, restart the terminal, and retry the
+commands.
+
+### Gradle wrapper files
+
+The repository should contain `android/gradlew`, `android/gradlew.bat`, and
+`android/gradle/wrapper/gradle-wrapper.jar`. If a transfer tool or download
+service renamed a wrapper file with a `.txt` suffix, restore its original
+name before running the project.
+
+On Windows:
+
+```bat
+ren android\gradlew.bat.txt gradlew.bat
+ren android\gradle\wrapper\gradle-wrapper.jar.txt gradle-wrapper.jar
+```
+
+On macOS or Linux:
+
+```sh
+mv android/gradlew.txt android/gradlew
+mv android/gradle/wrapper/gradle-wrapper.jar.txt \
+  android/gradle/wrapper/gradle-wrapper.jar
+chmod +x android/gradlew
+```
+
+Only apply the rename commands for files that still have a `.txt` suffix.
 
 ## Controls
 
@@ -218,9 +246,9 @@ assets/
 - `38-game-logo.jpg` reads "TEMPLE RUN", so it is not used as this game's
   logo. The app icon comes
   from `43-app-icon.jpg`.
-- On the PC the JPGs in `assets/images/` are the original full-size files;
-  the VM test mirror used resized copies (max 1024 px) with identical
-  filenames, so code and pubspec work unchanged with either.
+- The JPGs in `assets/images/` are the original full-size files. Test
+  mirrors may use resized copies (maximum 1024 px) with identical filenames;
+  the code and `pubspec.yaml` work with either set.
 
 ## Known limitations (honest list)
 
@@ -243,7 +271,7 @@ assets/
 
 ## Tests
 
-```bat
+```sh
 flutter test
 ```
 
@@ -268,11 +296,16 @@ asset `assets/env/app.env`:
 BACKEND_URL=http://10.0.2.2:8787
 ```
 
-`10.0.2.2` is how the Android emulator reaches the host PC, where the
-backend runs with `npm run dev:node` in `backend/`. For a real phone
-on the same Wi-Fi use `BACKEND_URL=http://<your-pc-lan-ip>:8787`; after
-Cloudflare deployment use `BACKEND_URL=https://<your-worker>.workers.dev`
-and rebuild the app.
+`10.0.2.2` is the Android Emulator address used to reach the host computer
+where the backend runs with `npm run dev:node` in `backend/`. It works when
+the emulator is running on Windows, macOS, or Linux.
+
+For a physical phone on the same Wi-Fi network, use the host computer's LAN
+IP address instead:
+`BACKEND_URL=http://<your-host-lan-ip>:8787`.
+
+After deploying the backend to Cloudflare, use
+`BACKEND_URL=https://<your-worker>.workers.dev` and rebuild the app.
 
 > **Never put secrets in `assets/env/app.env`.** It is bundled into the
 > APK and readable by anyone. `DATABASE_URL` and `OPENROUTER_API_KEY`
