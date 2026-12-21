@@ -1,0 +1,28 @@
+name = "temple-escape-backend"
+main = "src/index.ts"
+compatibility_date = "2026-12-21"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+OPENROUTER_MODEL = "deepseek/deepseek-v4-flash"
+WORKERS_AI_IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
+NEON_STORAGE_BUCKET = "my-bucket"
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
+
+# Secrets (never commit real values):
+#   wrangler secret put DATABASE_URL
+#   wrangler secret put OPENROUTER_API_KEY
+#   wrangler secret put AWS_ACCESS_KEY_ID        (Neon Object Storage)
+#   wrangler secret put AWS_SECRET_ACCESS_KEY
+#   wrangler secret put AWS_ENDPOINT_URL_S3
+#   wrangler secret put AWS_REGION
+# Local dev: put the same names in backend/.dev.vars (gitignored).
+# Optional upgrade: Cloudflare Hyperdrive for Postgres connection pooling.
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<your-hyperdrive-id>"

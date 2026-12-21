@@ -1,0 +1,57 @@
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/.dev.vars
+*.keystore
+*.jks
+key.properties
+google-services.json
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock.orig
+*.iml
+
+# Android
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+*.apk
+*.aab
+
+# Backend (Node / Wrangler)
+backend/node_modules/
+backend/.wrangler/
+backend/dist/
+backend/coverage/
+*.log
+npm-debug.log*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated / temporary
+*.tmp
+*.temp
+*.bak
+*.orig
+__pycache__/
+.coverage
+htmlcov/
+
+# Large local deliverables (regenerable)
+Temple-Escape-Developer-Presentation.pptx
+*.zip

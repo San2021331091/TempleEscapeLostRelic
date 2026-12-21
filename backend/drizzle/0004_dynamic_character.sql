@@ -1,0 +1,1 @@
+ALTER TYPE "public"."dynamic_content_kind" ADD VALUE 'character';

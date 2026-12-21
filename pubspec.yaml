@@ -1,0 +1,31 @@
+name: temple_escape_lost_relic
+description: "Temple Escape: Lost Relic - a pseudo-3D endless runner built with Flutter and Flame."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.16.0
+  flame_audio: ^2.10.0
+  shared_preferences: ^2.3.2
+  dio: ^5.11.1
+  flutter_dotenv: ^6.0.2
+  flutter_markdown_plus: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/sprites/
+    - assets/audio/
+    - assets/env/app.env

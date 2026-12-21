@@ -1,0 +1,1 @@
+ALTER TABLE "dynamic_content_items" ADD COLUMN "image_object_key" text;
