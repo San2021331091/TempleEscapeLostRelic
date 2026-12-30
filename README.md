@@ -336,4 +336,4 @@ content offline. Each screen has a refresh button to force a fresh AI
 batch. Buying/claiming uses local coins/gems and local progress stats.
 
 -----------------------------------------------------------------
-[Source Code Link](https://drive.google.com/file/d/1Cr1T0RJiZz6dwTFno9aBFtdvDzLzS11o/view?usp=sharing)
+[APK Download Link](https://drive.google.com/file/d/1Cr1T0RJiZz6dwTFno9aBFtdvDzLzS11o/view?usp=sharing)
