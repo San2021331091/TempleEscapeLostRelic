@@ -285,7 +285,7 @@ round-trip, daily reward, and menu/character-select rendering.
 
 The main menu has an **AI Assistant** chat screen. It talks to the
 backend in `backend/` (Hono + Drizzle + Postgres + OpenRouter
-`deepseek/deepseek-v4-flash`) with **Dio** (not the http package):
+`deepseek/deepseek-v4-flash:free`) with **Dio** (not the http package):
 `POST /api/assistant/chat`. Every exchange is stored server-side in
 Postgres; the app only persists the conversation id locally.
 
